@@ -1,0 +1,6 @@
+{
+  "name": "Econometrica Studio",
+  "description": "An interactive English-language time series econometrics workbench covering 132 analytical pages, 432 sub-options, 99 transformations, live ARFIMA/ARFIMAX, ARIMA, ARDL, VAR, volatility, quantile, wavelet, and diagnostic engines, plus a multi-file Streamlit Python app exporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

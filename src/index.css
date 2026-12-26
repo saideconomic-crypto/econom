@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
+  --color-canvas: #ffffff;
+  --color-surface: #f8fafc;
+  --color-surface-alt: #f1f5f9;
+  --color-rule: #e2e8f0;
+  --color-rule-strong: #cbd5e1;
+  --color-navy: #1e3a8a;
+  --color-cobalt: #1d4ed8;
+  --color-teal-data: #0f766e;
+  --color-amber-data: #b45309;
+  --color-pass: #15803d;
+  --color-fail: #b91c1c;
+}
+
+/* Color-only template overrides (layout, typography, and spacing stay identical) */
+:root[data-theme="emerald_journal"] {
+  --color-white: #fcfcfb;
+  --color-canvas: #fcfcfb;
+  --color-slate-50: #f4f5f2;
+  --color-slate-100: #eceee9;
+  --color-slate-200: #d9ddd6;
+  --color-slate-300: #c1c7bc;
+  --color-slate-500: #5d6558;
+  --color-slate-600: #464d42;
+  --color-slate-700: #333930;
+  --color-slate-800: #232820;
+  --color-slate-900: #161b14;
+  --color-blue-900: #065f46;
+  --color-blue-800: #047857;
+  --color-blue-700: #059669;
+  --color-blue-100: #d1fae5;
+  --color-blue-50: #ecfdf5;
+}
+
+:root[data-theme="oxford_burgundy"] {
+  --color-white: #ffffff;
+  --color-canvas: #ffffff;
+  --color-slate-50: #faf8f8;
+  --color-slate-100: #f3eff0;
+  --color-slate-200: #e5dde0;
+  --color-slate-300: #d1c6ca;
+  --color-slate-500: #665c60;
+  --color-slate-600: #4f4649;
+  --color-slate-700: #3a3235;
+  --color-slate-800: #272123;
+  --color-slate-900: #181315;
+  --color-blue-900: #7f1d1d;
+  --color-blue-800: #991b1b;
+  --color-blue-700: #b91c1c;
+  --color-blue-100: #fee2e2;
+  --color-blue-50: #fef2f2;
+}
+
+:root[data-theme="amber_paper"] {
+  --color-white: #fffcf5;
+  --color-canvas: #fffcf5;
+  --color-slate-50: #f9f3e6;
+  --color-slate-100: #f1e8d6;
+  --color-slate-200: #e2d5bc;
+  --color-slate-300: #cfc0a3;
+  --color-slate-500: #71634e;
+  --color-slate-600: #594d3b;
+  --color-slate-700: #42392b;
+  --color-slate-800: #2f281d;
+  --color-slate-900: #1f1a12;
+  --color-blue-900: #9a3412;
+  --color-blue-800: #c2410c;
+  --color-blue-700: #ea580c;
+  --color-blue-100: #ffedd5;
+  --color-blue-50: #fff7ed;
+}
+
+:root[data-theme="nordic_indigo"] {
+  --color-white: #fbfcfe;
+  --color-canvas: #fbfcfe;
+  --color-slate-50: #f3f5fa;
+  --color-slate-100: #e9edf6;
+  --color-slate-200: #d4dceb;
+  --color-slate-300: #b9c6dc;
+  --color-slate-500: #51607a;
+  --color-slate-600: #3d4961;
+  --color-slate-700: #2d374c;
+  --color-slate-800: #1e2636;
+  --color-slate-900: #111827;
+  --color-blue-900: #3730a3;
+  --color-blue-800: #4338ca;
+  --color-blue-700: #4f46e5;
+  --color-blue-100: #e0e7ff;
+  --color-blue-50: #eef2ff;
+}
+
+:root[data-theme="midnight_studio"] {
+  --color-white: #111827;
+  --color-canvas: #0b1220;
+  --color-slate-50: #172033;
+  --color-slate-100: #1f2a40;
+  --color-slate-200: #2b3a55;
+  --color-slate-300: #3b4d6d;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #cbd5e1;
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #f1f5f9;
+  --color-slate-900: #f8fafc;
+  --color-blue-900: #2563eb;
+  --color-blue-800: #3b82f6;
+  --color-blue-700: #60a5fa;
+  --color-blue-100: #1e3a8a;
+  --color-blue-50: #172554;
+  --color-emerald-700: #34d399;
+  --color-emerald-800: #6ee7b7;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-red-700: #f87171;
+  --color-red-800: #fca5a5;
+  --color-teal-800: #5eead4;
+  --color-teal-700: #14b8a6;
+  --color-ink: #f8fafc;
+}
+
+:root[data-theme="midnight_studio"] .bg-blue-900,
+:root[data-theme="midnight_studio"] .bg-blue-800,
+:root[data-theme="midnight_studio"] .bg-teal-700 {
+  color: #ffffff;
+}
+
+:root[data-theme="midnight_studio"] .bg-slate-900 {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-slate-900);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.booktabs {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.booktabs thead tr {
+  border-top: 2px solid var(--color-slate-900);
+  border-bottom: 1px solid var(--color-slate-900);
+}
+
+.booktabs tbody tr {
+  border-bottom: 1px solid var(--color-slate-100);
+}
+
+.booktabs tbody tr:hover {
+  background-color: var(--color-slate-50);
+}
+
+.booktabs tbody tr:last-child {
+  border-bottom: 2px solid var(--color-slate-900);
+}
